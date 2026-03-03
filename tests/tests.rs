@@ -167,6 +167,9 @@ fn compile(
             command.arg("-Wno-return-type-c-linkage");
             // deprecated warnings should not be errors as it's intended
             command.arg("-Wno-deprecated-declarations");
+            // Apple Clang 17+ errors on anonymous structs with C++ methods inside
+            // typedefs, which is valid cbindgen output for compat headers.
+            command.arg("-Wno-non-c-typedef-for-linkage");
 
             if let Language::Cxx = language {
                 // enum class is a c++11 extension which makes g++ on macos 10.14 error out
